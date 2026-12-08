@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>জ্যোতিষ, জীবন-সহায়িকা ও ভ্রমণ পোর্টাল | All-in-One Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#1e1b4b; --accent:#4f46e5; --bg:#f8fafc; --card:#ffffff; }
+    * { box-sizing:border-box; font-family:'Hind Siliguri',system-ui,sans-serif; }
+    body { margin:0; background:var(--bg); color:#0f172a; }
+    header {
+      background:linear-gradient(135deg,#0f172a,#312e81,#0f766e);
+      color:#fff; padding:26px 16px; text-align:center; box-shadow:0 4px 14px rgba(0,0,0,.18);
+    }
+    .top-bar { max-width:1120px; margin:0 auto 12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .yt-ch-btn {
+      background:#dc2626; color:#fff; text-decoration:none; padding:7px 15px;
+      border-radius:22px; font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:6px;
+    }
+    .lang-switch { display:inline-flex; background:rgba(255,255,255,.18); border-radius:25px; padding:3px; border:1px solid rgba(255,255,255,.35); }
+    .lang-btn { border:none; background:transparent; color:#fff; padding:5px 14px; border-radius:20px; font-weight:700; cursor:pointer; font-size:.88rem; }
+    .lang-btn.active { background:#fff; color:#1e1b4b; }
+    header h1 { margin:0; font-size:1.7rem; }
+    header p { margin:6px 0 0; font-size:.95rem; opacity:.92; }
+
+    .container { max-width:1120px; margin:20px auto; padding:0 14px 48px; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:18px; }
+    .f-pill {
+      padding:8px 16px; border-radius:22px; border:1px solid #cbd5e1; background:#fff;
+      color:#1e293b; font-weight:700; font-size:.9rem; cursor:pointer;
+    }
+    .f-pill.active { background:#312e81; color:#fff; border-color:#312e81; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
+    .app-card {
+      background:var(--card); border:1px solid #e2e8f0; border-top:5px solid #4f46e5;
+      border-radius:14px; padding:18px; text-decoration:none; color:inherit;
+      display:flex; flex-direction:column; gap:8px; transition:transform .16s, box-shadow .16s;
+      box-shadow:0 2px 10px rgba(15,23,42,.05);
+    }
+    .app-card:hover { transform:translateY(-4px); box-shadow:0 8px 22px rgba(49,46,129,.12); }
+    .app-card.kp { border-top-color:#0f766e; }
+    .app-card.div { border-top-color:#0284c7; }
+    .app-card.life { border-top-color:#b91c1c; }
+    .icon-row { display:flex; justify-content:space-between; align-items:center; }
+    .icon { font-size:2rem; }
+    .cat-tag { font-size:.74rem; font-weight:700; padding:3px 9px; border-radius:12px; background:#eef2ff; color:#3730a3; }
+    .kp .cat-tag { background:#ccfbf1; color:#115e59; }
+    .div .cat-tag { background:#e0f2fe; color:#0369a1; }
+    .life .cat-tag { background:#fee2e2; color:#991b1b; }
+    .app-card h3 { margin:2px 0 0; font-size:1.12rem; color:#0f172a; }
+    .app-card p { margin:0; font-size:.89rem; line-height:1.55; color:#475569; }
+    .open-txt { margin-top:auto; padding-top:8px; font-size:.86rem; font-weight:700; color:#4338ca; }
+    footer { text-align:center; font-size:.84rem; color:#475569; margin-top:32px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <!-- এখানে আপনার নিজের YouTube চ্যানেলের লিংক বসিয়ে দেবেন -->
+    <a class="yt-ch-btn" href="https://www.youtube.com/" target="_blank" rel="noopener" id="yt-link">📺 YouTube Channel</a>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-bn" onclick="setLang('bn')">বাংলা</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+  <h1 id="hdr-title">✨ জ্যোতিষ, জীবন-সহায়িকা ও ভ্রমণ পোর্টাল</h1>
+  <p id="hdr-sub">সম্পূর্ণ ফ্রি ওয়েব অ্যাপ কালেকশন • বাংলা ও English • কোনো প্রতিকার ছাড়াই বিশুদ্ধ বিশ্লেষণ</p>
+</header>
+
+<div class="container">
+  <div class="filter-bar" id="filter-bar"></div>
+  <div class="grid" id="apps-grid"></div>
+  <footer id="ftr">Open Source (MIT License) • তৈরি ও সংরক্ষিত নিজস্ব ওয়েব অ্যাপ পোর্টাল</footer>
+</div>
+
+<script>
+let LANG = "bn", CAT = "all";
+
+const CATS = [
+  { id:"all",  bn:"সব অ্যাপ (১২টি)", en:"All Apps (12)" },
+  { id:"vedic",bn:"🕉️ বৈদিক ও বিশেষ জ্যোতিষ", en:"🕉️ Vedic & Life Astrology" },
+  { id:"kp",   bn:"⚖️ KP ও প্রশ্নশাস্ত্র", en:"⚖️ KP & Horary Systems" },
+  { id:"div",  bn:"🔢 অঙ্কজ্যোতিষ ও ট্যারো", en:"🔢 Numerology & Tarot" },
+  { id:"life", bn:"💚 মানসিক স্বাস্থ্য ও ভ্রমণ", en:"💚 Wellness & Travel" }
+];
+
+const APPS = [
+  { file:"astrology.html", cat:"vedic", cls:"", icon:"📜", tag:{bn:"জন্মকুণ্ডলী",en:"Vedic Natal"},
+    title:{bn:"জন্মকুণ্ডলী, দশান্তর্দশা ও যোটক বিচার", en:"Vedic Horoscope, Dasha & Matchmaking"},
+    desc:{bn:"বাংলা ছক, নবাংশ (D9), গ্রহ-ভাবের ডিগ্রি, চার্টের যোগ, চলমান দশান্তর্দশা ও বিয়ের ৩৬ গুণ মিলন।", en:"East-Indian chart, D9, DMS degrees, Yogas, Dasha event forecast & 36-Guna matching."} },
+  { file:"life_9q.html", cat:"vedic", cls:"", icon:"🧭", tag:{bn:"৯টি বিশেষ প্রশ্ন",en:"9 Life Questions"},
+    title:{bn:"জীবন-জিজ্ঞাসা জ্যোতিষ (৯টি প্রশ্নের উত্তর)", en:"Life-Insight Astrology (9 Key Questions)"},
+    desc:{bn:"বিদ্যা-লাইন, ব্যবসা না চাকরি, বিদেশ, বিয়ের বয়স, সন্তান, প্রতিভা, বাড়ি/ফ্ল্যাট, গাড়ি ও স্বাস্থ্য।", en:"Study stream, business vs job, foreign travel, marriage age, progeny, home/flat, vehicle & health."} },
+  { file:"combinations.html", cat:"vedic", cls:"", icon:"🧩", tag:{bn:"কম্বিনেশন",en:"Combinator"},
+    title:{bn:"জন্ম থেকে মৃত্যু: ভাব ও গ্রহের কম্বিনেশন", en:"Birth-to-Death: House-Planet Combinator"},
+    desc:{bn:"সময় ছাড়াই ১–১২ ভাব ও গ্রহের যেকোনো কম্বিনেশনের ফলাফল ও ৪৮+ শাস্ত্রীয় যোগের এনসাইক্লোপিডিয়া।", en:"Explore any House + Planet combination and browse 48+ lifecycle combinations."} },
+  { file:"btr.html", cat:"vedic", cls:"", icon:"⏱️", tag:{bn:"সময় সংশোধন",en:"Rectification"},
+    title:{bn:"জন্মসময় সংশোধন (Birth Time Rectification)", en:"Birth Time Rectification (BTR)"},
+    desc:{bn:"জীবনের জানা ঘটনার তারিখ, দশা-অন্তরা, KP Ruling Planets ও কুণ্ড লগ্ন দিয়ে সঠিক জন্মসময় খুঁজুন।", en:"Pinpoint true birth time via past life events, Dasha, KP Ruling Planets & Kunda."} },
+
+  { file:"kp_astrology.html", cat:"kp", cls:"kp", icon:"🌟", tag:{bn:"KP জন্মছক",en:"KP Natal"},
+    title:{bn:"KP Astrology (কৃষ্ণমূর্তি পদ্ধতি জন্মকুণ্ডলী)", en:"KP Astrology (Krishnamurti Natal)"},
+    desc:{bn:"Placidus Cuspal Sub-Lord, ৪-স্তরের Significators (A-B-C-D), জীবন বিশ্লেষণ ও দশা-ভুক্তি।", en:"Placidus Cuspal Sub-Lords, 4-step Significators, life promises & Dasha-Bhukti."} },
+  { file:"kp_horary_249.html", cat:"kp", cls:"kp", icon:"⚖️", tag:{bn:"১–২৪৯ প্রশ্ন",en:"1–249 Horary"},
+    title:{bn:"KP Horary (১–২৪৯ প্রশ্নশাস্ত্র)", en:"KP Horary (1–249 System)"},
+    desc:{bn:"১–২৪৯ সংখ্যা অনুযায়ী Cuspal Sub-Lord বিচার, হ্যাঁ/না সিদ্ধান্ত ও তাৎক্ষণিক Ruling Planets।", en:"1–249 sub-lord judgment, Yes/No verdict, 4-step Significators & Ruling Planets."} },
+  { file:"horary_108.html", cat:"kp", cls:"kp", icon:"🔮", tag:{bn:"১–১০৮ প্রশ্ন",en:"1–108 Horary"},
+    title:{bn:"Traditional Horary (১–১০৮ প্রশ্ন কুণ্ডলী)", en:"Traditional 1–108 Horary"},
+    desc:{bn:"২৭ নক্ষত্রের ১০৮ পাদ ও তাজিকা যোগ (ইত্থসাল, ঈসরাফ, নক্তা) ভিত্তিক প্রশ্ন বিচার।", en:"108 Nakshatra Pada horary with Tajika Ithasala, Easarapha & Nakta yogas."} },
+  { file:"time_horary.html", cat:"kp", cls:"kp", icon:"🕰️", tag:{bn:"সময় প্রশ্ন",en:"Time Horary"},
+    title:{bn:"Traditional Time Horary (নির্দিষ্ট সময়ের প্রশ্ন)", en:"Traditional Time-Based Horary"},
+    desc:{bn:"কোনো সংখ্যা ছাড়াই নির্দিষ্ট সময়ের উদয় লগ্ন, বৈদিক হোরা ও তাজিকা যোগ দিয়ে প্রশ্ন বিচার।", en:"True Rising Lagna, Vedic Planetary Hora & Tajika judgment by exact time."} },
+
+  { file:"numerology.html", cat:"div", cls:"div", icon:"🔢", tag:{bn:"অঙ্কজ্যোতিষ",en:"Numerology"},
+    title:{bn:"অঙ্কজ্যোতিষ ও লো-শু গ্রিড (Numerology)", en:"Numerology & Lo Shu Grid"},
+    desc:{bn:"মূলাঙ্ক, ভাগ্যাঙ্ক, ক্যালডিয়ান-পিথাগোরিয়ান নামাঙ্ক, লো-শু গ্রিড, ৫ বছরের ফোরকাস্ট ও মিলন।", en:"Driver, Conductor, Chaldean/Pythagorean name numbers, Lo Shu Grid & 5-yr forecast."} },
+  { file:"tarot.html", cat:"div", cls:"div", icon:"🃏", tag:{bn:"৭৮ কার্ড",en:"78-Card Tarot"},
+    title:{bn:"ট্যারো রিডিং অ্যাপ (৭৮ কার্ড)", en:"78-Card Tarot Reading App"},
+    desc:{bn:"সাঁটানো ও নিজে কার্ড তোলার সুবিধাসহ ১, ৩ ও ৫ কার্ডের প্রেম, কর্ম, ভবিষ্যৎ ও হ্যাঁ/না রিডিং।", en:"Interactive shuffle & draw across 1, 3 & 5 card spreads with upright/reversed meanings."} },
+
+  { file:"mental_health.html", cat:"life", cls:"life", icon:"💚", tag:{bn:"মানসিক স্বাস্থ্য",en:"Mental Wellness"},
+    title:{bn:"মন ও মানসিক স্বাস্থ্য সহায়িকা", en:"Mental Health & Hospital Guide"},
+    desc:{bn:"একাকীত্ব, বিষণ্ণতা, উদ্বেগ ও চাপের কারণ, লক্ষণ, শ্বাস-ব্যায়াম, চিকিৎসা ও ২৪×৭ হাসপাতাল ডিরেক্টরি।", en:"Loneliness, depression, anxiety & stress guide, breathing tool, care & hospital directory."} },
+  { file:"travel.html", cat:"life", cls:"life", icon:"✈️", tag:{bn:"ভ্রমণ গাইড",en:"Travel Guide"},
+    title:{bn:"ভারত ভ্রমণ ও পর্যটন গাইড (বিখ্যাত ও অফবিট)", en:"India Travel & Tourism Guide"},
+    desc:{bn:"রাজ্যভিত্তিক বিখ্যাত ও অফবিট স্থান, যাতায়াত, সেরা মরশুম, থাকার জায়গা, বাজেট ক্যালকুলেটর ও ভিডিও।", en:"State-wise famous & off-beat spots, routes, stays, budget calculator & vlog player."} }
+];
+
+function render() {
+  document.getElementById('filter-bar').innerHTML = CATS.map(c =>
+    `<button class="f-pill ${CAT===c.id?'active':''}" onclick="CAT='${c.id}';render()">${c[LANG]}</button>`
+  ).join('');
+
+  const list = APPS.filter(a => CAT === "all" || a.cat === CAT);
+  document.getElementById('apps-grid').innerHTML = list.map(a => `
+    <a class="app-card ${a.cls}" href="${a.file}">
+      <div class="icon-row"><span class="icon">${a.icon}</span><span class="cat-tag">${a.tag[LANG]}</span></div>
+      <h3>${a.title[LANG]}</h3>
+      <p>${a.desc[LANG]}</p>
+      <div class="open-txt">${LANG==="bn"?"অ্যাপটি খুলুন →":"Open App →"}</div>
+    </a>`).join('');
+}
+
+function setLang(l) {
+  LANG = l;
+  document.getElementById('btn-bn').classList.toggle('active', l==='bn');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  document.getElementById('hdr-title').textContent = l==="bn" ? "✨ জ্যোতিষ, জীবন-সহায়িকা ও ভ্রমণ পোর্টাল" : "✨ Astrology, Wellness & Travel App Portal";
+  document.getElementById('hdr-sub').textContent = l==="bn" ? "সম্পূর্ণ ফ্রি ওয়েব অ্যাপ কালেকশন • বাংলা ও English • কোনো প্রতিকার ছাড়াই বিশুদ্ধ বিশ্লেষণ" : "Free Bilingual Web App Suite • Purely Analytical & Informational";
+  document.getElementById('ftr').textContent = l==="bn" ? "Open Source (MIT License) • তৈরি ও সংরক্ষিত নিজস্ব ওয়েব অ্যাপ পোর্টাল" : "Open Source (MIT License) • Personal Web App Portal";
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
